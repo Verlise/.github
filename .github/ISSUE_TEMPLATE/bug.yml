@@ -1,0 +1,94 @@
+name: Bug report
+description: Report a defect in a Verlise repository
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not include access tokens, refresh tokens, device codes, authorization codes, or account credentials.
+
+        Security issues, including authentication and token bugs, must be reported privately. See SECURITY.md.
+
+        NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Repository
+      options:
+        - launcher
+        - client
+        - profiles
+        - website
+        - brand
+        - .github
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest sequence that shows the bug. Remove secrets.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, commit hash, or "main"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste relevant log lines after removing tokens and personal paths if needed.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I did not include access tokens, refresh tokens, device codes, or authorization codes.
+          required: true
+        - label: This is not a security vulnerability. Security issues go through private vulnerability reporting.
+          required: true

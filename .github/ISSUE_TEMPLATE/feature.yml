@@ -1,0 +1,54 @@
+name: Feature request
+description: Propose a change to a Verlise repository
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a focused change. Fair-play limits still apply: no combat automation, no movement cheats, no hidden player information, no x-ray, and no reach changes.
+
+        NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Repository
+      options:
+        - launcher
+        - client
+        - profiles
+        - website
+        - brand
+        - .github
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should Verlise do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This request stays within fair-play and does not ask for cracked authentication or ownership bypass.
+          required: true

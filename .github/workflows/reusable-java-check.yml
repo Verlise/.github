@@ -1,0 +1,55 @@
+name: Reusable Java check
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: GitHub-hosted runner label
+        required: false
+        type: string
+        default: ubuntu-latest
+      working-directory:
+        description: Directory that contains the Gradle wrapper
+        required: false
+        type: string
+        default: .
+      java-version:
+        description: Temurin major version used to run Gradle
+        required: false
+        type: string
+        default: "21"
+      gradle-command:
+        description: Command that builds every Stonecutter node
+        required: false
+        type: string
+        default: ./gradlew build
+
+permissions:
+  contents: read
+
+jobs:
+  java-check:
+    name: Java check
+    runs-on: ${{ inputs.runs-on }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Temurin
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build every node
+        env:
+          GRADLE_COMMAND: ${{ inputs.gradle-command }}
+        run: bash -lc "$GRADLE_COMMAND"

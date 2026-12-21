@@ -1,0 +1,95 @@
+name: Reusable Node check
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: GitHub-hosted runner label
+        required: false
+        type: string
+        default: ubuntu-latest
+      working-directory:
+        description: Directory that contains the Node package
+        required: false
+        type: string
+        default: .
+      node-version:
+        description: Node.js version spec
+        required: false
+        type: string
+        default: "26"
+      typecheck-command:
+        description: Typecheck command
+        required: false
+        type: string
+        default: npm run typecheck
+      lint-command:
+        description: Lint command. The command must fail on warnings.
+        required: false
+        type: string
+        default: npm run lint
+      test-command:
+        description: Unit test command
+        required: false
+        type: string
+        default: npm test
+      build-command:
+        description: Production build command
+        required: false
+        type: string
+        default: npm run build
+
+permissions:
+  contents: read
+
+jobs:
+  node-check:
+    name: Node check
+    runs-on: ${{ inputs.runs-on }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install from lockfile
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f pnpm-lock.yaml ]; then
+            corepack enable
+            pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then
+            corepack enable
+            yarn install --frozen-lockfile
+          else
+            echo "No package-lock.json, pnpm-lock.yaml, or yarn.lock found."
+            exit 1
+          fi
+
+      - name: Typecheck
+        env:
+          TYPECHECK_COMMAND: ${{ inputs.typecheck-command }}
+        run: bash -lc "$TYPECHECK_COMMAND"
+
+      - name: Lint
+        env:
+          LINT_COMMAND: ${{ inputs.lint-command }}
+        run: bash -lc "$LINT_COMMAND"
+
+      - name: Unit tests
+        env:
+          TEST_COMMAND: ${{ inputs.test-command }}
+        run: bash -lc "$TEST_COMMAND"
+
+      - name: Production build
+        env:
+          BUILD_COMMAND: ${{ inputs.build-command }}
+        run: bash -lc "$BUILD_COMMAND"
